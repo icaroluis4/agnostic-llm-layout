@@ -1,0 +1,6 @@
+"section","config_json"
+"layout","{""sidebarEnabled"":true,""sidebarFixed"":true,""sidebarWidth"":280,""mainMaxWidth"":800}"
+"branding","{""logoUrl"":"""",""title"":""Demo UI""}"
+"theme","{""primaryColor"":""#6366f1"",""backgroundColor"":""#f8fafc"",""textColor"":""#1e293b"",""headerBackgroundColor"":""#ffffff"",""sidebarBackgroundColor"":""#ffffff""}"
+"chat","{""messages"":[{""id"":""default1"",""text"":""Olá! Como posso ajudar?"",""sender"":""assistant""}],""inputPlaceholder"":""Digite uma mensagem..."",""sendButtonText"":""Enviar"",""sendButtonWidth"":100,""chatBackgroundColor"":""#ffffff"",""userMessageColor"":""#6366f1"",""assistantMessageColor"":""#f1f5f9"",""userMessageTextColor"":""#ffffff"",""assistantMessageTextColor"":""#1e293b"",""simulationMode"":false,""minResponseTime"":1,""maxResponseTime"":3,""apiEnabled"":false,""apiProvider"":""aws"",""customApiEndpoint"":""""}"
+"footer","{""enabled"":true,""text"":""© 2025 Demo UI"",""textAlign"":""center"",""backgroundColor"":""#1e293b"",""textColor"":""#94a3b8""}"

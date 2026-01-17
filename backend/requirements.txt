@@ -1,0 +1,16 @@
+# Demo UI API - Dependências Python
+
+# Web Framework
+fastapi
+uvicorn[standard]
+python-multipart  # Para upload de arquivos
+
+# LLM Providers
+boto3                    # AWS Bedrock
+openai                   # Azure OpenAI
+google-cloud-aiplatform  # Google Vertex AI
+httpx                    # Para requests async (custom provider)
+
+# Utilidades
+python-dotenv
+pydantic

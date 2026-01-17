@@ -1,0 +1,80 @@
+version: '3.8'
+
+services:
+  # Backend API
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: demo-ui-api
+    ports:
+      - "8000:8000"
+    environment:
+      # Modo do app (dev ou prod)
+      - APP_MODE=${APP_MODE:-dev}
+      
+      # Auto importar CSV no startup
+      - AUTO_IMPORT_CSV=${AUTO_IMPORT_CSV:-true}
+      - CSV_PATH=/app/config/settings.csv
+      
+      # Secret para ativar modo dev em produção
+      - DEV_MODE_SECRET=${DEV_MODE_SECRET:-change-me-in-production}
+      
+      # AWS Bedrock
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY:-}
+      - AWS_REGION=${AWS_REGION:-us-east-1}
+      - AWS_BEDROCK_MODEL=${AWS_BEDROCK_MODEL:-anthropic.claude-3-sonnet-20240229-v1:0}
+      
+      # Azure OpenAI
+      - AZURE_OPENAI_API_KEY=${AZURE_OPENAI_API_KEY:-}
+      - AZURE_OPENAI_ENDPOINT=${AZURE_OPENAI_ENDPOINT:-}
+      - AZURE_OPENAI_DEPLOYMENT=${AZURE_OPENAI_DEPLOYMENT:-gpt-4}
+      - AZURE_OPENAI_API_VERSION=${AZURE_OPENAI_API_VERSION:-2024-02-15-preview}
+      
+      # Google Vertex AI
+      - GOOGLE_APPLICATION_CREDENTIALS=/app/config/gcp-credentials.json
+      - GCP_PROJECT_ID=${GCP_PROJECT_ID:-}
+      - GCP_LOCATION=${GCP_LOCATION:-us-central1}
+      - GCP_VERTEX_MODEL=${GCP_VERTEX_MODEL:-gemini-1.5-pro}
+      
+      # Custom LLM
+      - CUSTOM_LLM_ENDPOINT=${CUSTOM_LLM_ENDPOINT:-}
+      - CUSTOM_LLM_API_KEY=${CUSTOM_LLM_API_KEY:-}
+    volumes:
+      # Configurações CSV (monte o arquivo ou diretório)
+      - ./config:/app/config:ro
+      # Dados persistentes (SQLite)
+      - api_data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+  # Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_URL=${VITE_API_URL:-http://localhost:8000}
+    container_name: demo-ui-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:80/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+
+volumes:
+  api_data:
+    name: demo-ui-api-data

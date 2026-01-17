@@ -1,0 +1,56 @@
+# Dependências
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Build
+dist/
+build/
+*.egg-info/
+
+# Ambiente
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Dados locais
+backend/data/
+*.db
+
+# Credenciais GCP (NUNCA commitar!)
+**/gcp-credentials.json
+**/service-account.json
+
+# Cache
+.cache/
+.pytest_cache/
+
+# Arquivos compactados
+*.zip
+*.7z
+*.tar.gz
+*.rar
+
+# Arquivos de documentação interna/rascunho
+ORIGINAL.md
+
+# Arquivos temporários
+*.tmp
+*.temp
+*.bak
